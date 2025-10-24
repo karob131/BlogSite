@@ -1,0 +1,150 @@
+<%- include("partials/sidebar.ejs") %>
+<%- include("partials/header.ejs") %>
+
+
+    
+
+            <!-- Banner -->
+                <section id="banner">
+                    <div class="content">
+                        <header>
+                            <h1>Welcome Wriler<br /></h1>
+                            <p>Your homepage to write whatever the heck you want</p>
+                        </header>
+                        <p>Your secure and personal page to talk to yourself or talk to others. See your latest post below!</p>
+                        
+
+                    </div>
+
+                </section>
+
+            <!-- Section -->
+                <!-- <section>
+                    <header class="major">
+                        <h2>Erat lacinia</h2>
+                    </header>
+                    <div class="features">
+                        <article>
+                            <span class="icon fa-gem"></span>
+                            <div class="content">
+                                <h3>Portitor ullamcorper</h3>
+                                <p>Aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore. Proin aliquam facilisis ante interdum. Sed nulla amet lorem feugiat tempus aliquam.</p>
+                            </div>
+                        </article>
+                        <article>
+                            <span class="icon solid fa-paper-plane"></span>
+                            <div class="content">
+                                <h3>Sapien veroeros</h3>
+                                <p>Aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore. Proin aliquam facilisis ante interdum. Sed nulla amet lorem feugiat tempus aliquam.</p>
+                            </div>
+                        </article>
+                        <article>
+                            <span class="icon solid fa-rocket"></span>
+                            <div class="content">
+                                <h3>Quam lorem ipsum</h3>
+                                <p>Aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore. Proin aliquam facilisis ante interdum. Sed nulla amet lorem feugiat tempus aliquam.</p>
+                            </div>
+                        </article>
+                        <article>
+                            <span class="icon solid fa-signal"></span>
+                            <div class="content">
+                                <h3>Sed magna finibus</h3>
+                                <p>Aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore. Proin aliquam facilisis ante interdum. Sed nulla amet lorem feugiat tempus aliquam.</p>
+                            </div>
+                        </article>
+                    </div>
+                </section> -->
+
+            <!-- Section -->
+                <section>
+                    <header class="major">
+                        <h2>Make a Post!</h2>
+                    </header>
+                    <span>
+                        <form action="/submit" method="POST" class="form">
+                            <textarea type="blogPost" name="latestPost" placeholder="Enter whatever you want"></textarea>
+                            <input type="submit" value="Make Your Post!">
+                        </form>
+                    </span> 
+                    <header class="major">
+                        <h2>Latest Posts</h2>
+                    </header>
+                    <div class="posts">
+                        <% for(let i = 0; i < allPosts.length; i++){ %>
+                            <article>
+                                <h3><%= allDates[i] %></h3>
+                                <p><%= allPosts[i] %></p>
+
+                                <div class="actions">
+                                    <button type="button" class="button delete-btn" data-index="<%= i %>">Delete</button>
+                                    <button type="button" class="button edit-btn" data-index="<%= i %>">Edit</button>
+                                </div>
+
+                                <div class="hidden-div">
+                                    <form class="edit-form hidden">                                   
+                                        <textarea name="latestPost"><%= allPosts[i] %></textarea>
+                                        <button class="edit-btn" data-index="<%= i %>">Submit Edits</button>
+                                    </form>
+                                </div>
+                            </article>
+                        <% } %>
+
+
+                        <!-- <article>
+                            <a href="#" class="image"><img src="images/pic02.jpg" alt="" /></a>
+                            <h3>Nulla amet dolore</h3>
+                            <p>Aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore. Proin aliquam facilisis ante interdum. Sed nulla amet lorem feugiat tempus aliquam.</p>
+                            <ul class="actions">
+                                <li><a href="#" class="button">More</a></li>
+                            </ul>
+                        </article>
+                        <article>
+                            <a href="#" class="image"><img src="images/pic03.jpg" alt="" /></a>
+                            <h3>Tempus ullamcorper</h3>
+                            <p>Aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore. Proin aliquam facilisis ante interdum. Sed nulla amet lorem feugiat tempus aliquam.</p>
+                            <ul class="actions">
+                                <li><a href="#" class="button">More</a></li>
+                            </ul>
+                        </article>
+                        <article>
+                            <a href="#" class="image"><img src="images/pic04.jpg" alt="" /></a>
+                            <h3>Sed etiam facilis</h3>
+                            <p>Aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore. Proin aliquam facilisis ante interdum. Sed nulla amet lorem feugiat tempus aliquam.</p>
+                            <ul class="actions">
+                                <li><a href="#" class="button">More</a></li>
+                            </ul>
+                        </article>
+                        <article>
+                            <a href="#" class="image"><img src="images/pic05.jpg" alt="" /></a>
+                            <h3>Feugiat lorem aenean</h3>
+                            <p>Aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore. Proin aliquam facilisis ante interdum. Sed nulla amet lorem feugiat tempus aliquam.</p>
+                            <ul class="actions">
+                                <li><a href="#" class="button">More</a></li>
+                            </ul>
+                        </article>
+                        <article>
+                            <a href="#" class="image"><img src="images/pic06.jpg" alt="" /></a>
+                            <h3>Amet varius aliquam</h3>
+                            <p>Aenean ornare velit lacus, ac varius enim lorem ullamcorper dolore. Proin aliquam facilisis ante interdum. Sed nulla amet lorem feugiat tempus aliquam.</p>
+                            <ul class="actions">
+                                <li><a href="#" class="button">More</a></li>
+                            </ul>
+                        </article> -->
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </div>
+<!-- Scripts -->
+    <script src="assets/js/jquery.min.js"></script>
+    <script src="assets/js/browser.min.js"></script>
+    <script src="assets/js/breakpoints.min.js"></script>
+    <script src="assets/js/util.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/post.js"></script>
+
+	</body>
+</html>
+
+
